@@ -6,7 +6,7 @@ SPECS_URL := https://docs.alpaca.markets/openapi
 SPEC_TRADING := api/specs/trading-api.json
 SPEC_MARKETDATA := api/specs/market-data-api.json
 
-.PHONY: build install test test-integration lint check clean generate spec-update spec-check release
+.PHONY: build install test test-integration lint check clean generate spec-update spec-check release sync-skills
 
 build:
 	go build $(LDFLAGS) -o bin/$(BINARY) ./cmd/alpaca
@@ -27,6 +27,21 @@ lint:
 
 clean:
 	rm -rf bin/
+
+# Sync the developer-facing skill source under .agents/skills/ into the
+# embed location used by `alpaca skills install`. Run this after editing
+# any .agents/skills/*/SKILL.md so the bundled binary stays current.
+sync-skills:
+	@rm -rf internal/cmd/skills_assets
+	@mkdir -p internal/cmd/skills_assets
+	@for d in .agents/skills/*/; do \
+		name=$$(basename $$d); \
+		if [ -f "$$d/SKILL.md" ]; then \
+			mkdir -p internal/cmd/skills_assets/$$name; \
+			cp "$$d/SKILL.md" internal/cmd/skills_assets/$$name/SKILL.md; \
+			echo "  synced $$name"; \
+		fi; \
+	done
 
 generate:
 	go run ./cmd/generate

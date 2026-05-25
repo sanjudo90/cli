@@ -469,6 +469,11 @@ alpaca profile login
   --secret (string)
 alpaca profile logout
 alpaca profile switch
+alpaca skills install
+  --dest (string)
+  --force (bool)
+  --name (string)
+alpaca skills list
 alpaca update
   --check (bool)
   --yes (bool)

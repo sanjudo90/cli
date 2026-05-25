@@ -218,7 +218,7 @@ func init() {
 
 	addGroup(rootCmd, tradingGroup.ID, orderCmd, positionCmd, optionCmd, clockCmd, calendarCmd, dataCmd, cryptoPerpCmd)
 	addGroup(rootCmd, accountGroup.ID, accountCmd, assetCmd, corporateActionCmd, watchlistCmd, walletCmd)
-	addGroup(rootCmd, utilGroup.ID, profileCmd, apiCmd, updateCmd, versionCmd, doctorCmd)
+	addGroup(rootCmd, utilGroup.ID, profileCmd, apiCmd, updateCmd, versionCmd, doctorCmd, skillsCmd)
 }
 
 func addGroup(parent *cobra.Command, groupID string, cmds ...*cobra.Command) {
@@ -232,7 +232,7 @@ func needsAuth(cmd *cobra.Command) bool {
 	for c := cmd; c != nil; c = c.Parent() {
 		if c.Parent() != nil && c.Parent().Parent() == nil {
 			switch c.Name() {
-			case "version", "help", "completion", "update", "doctor":
+			case "version", "help", "completion", "update", "doctor", "skills":
 				return false
 			}
 		}
